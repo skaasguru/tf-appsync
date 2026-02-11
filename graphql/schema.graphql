@@ -1,0 +1,69 @@
+type User {
+  id: ID!
+  username: String!
+  createdAt: String!
+  posts: [Post!]!
+}
+
+type Post {
+  id: ID!
+  authorId: ID!
+  title: String!
+  content: String!
+  createdAt: String!
+  comments: [Comment!]!
+  likes: [Like!]!
+  likeCount: Int!
+}
+
+type Comment {
+  id: ID!
+  postId: ID!
+  authorId: ID!
+  content: String!
+  createdAt: String!
+}
+
+type Like {
+  id: ID!
+  postId: ID!
+  userId: ID!
+  createdAt: String!
+}
+
+input CreateUserInput {
+  username: String!
+}
+
+input CreatePostInput {
+  authorId: ID!
+  title: String!
+  content: String!
+}
+
+input AddCommentInput {
+  postId: ID!
+  authorId: ID!
+  content: String!
+}
+
+type Query {
+  getUser(id: ID!): User
+  listUsers: [User!]!
+  getPost(id: ID!): Post
+  listPosts: [Post!]!
+  getCommentsByPost(postId: ID!): [Comment!]!
+  getLikesForPost(postId: ID!): [Like!]!
+}
+
+type Mutation {
+  createUser(input: CreateUserInput!): User!
+  createPost(input: CreatePostInput!): Post!
+  addComment(input: AddCommentInput!): Comment!
+  likePost(postId: ID!, userId: ID!): Like!
+}
+
+schema {
+  query: Query
+  mutation: Mutation
+}
